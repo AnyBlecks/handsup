@@ -1,1 +1,0 @@
-zrok2 share public localhost:65535 -n public:myprogram1002
