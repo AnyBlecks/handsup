@@ -1,11 +1,14 @@
 import os
-from flask import Flask, request, send_file, jsonify
+from flask import Flask, request, send_file, jsonify, render_template
 from flask_cors import CORS
 from metadata import search_song
 from youtube2flac import download
 from album import fetch_cover
 
 app = Flask(__name__)
+@app.route("/")
+def home():
+    return render_template("index.html")
 # Expose custom headers so player.html JS can read them across origins
 CORS(
     app,
