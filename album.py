@@ -17,14 +17,14 @@ def fetch_cover(video, artist, album):
         if '(' in album:
             parenlocation = album.find('(')
             newname = album[:parenlocation].strip()
-            os.system(f'del /F {dir_path}\\sacad.jpg')
+            os.remove(f'{dir_path}\\sacad.jpg')
             os.system(f'cd {dir_path} && sacad "{artist}" "{newname}" 600 sacad.jpg')
             if os.path.exists(f'{dir_path}\\sacad.jpg') == True:
                 return 'sacad.jpg'
             else:
                 return 'albumartnotfound.webp'
         else:
-            os.system(f'del /F {dir_path}\\sacad.jpg')
+            os.remove(f'{dir_path}\\sacad.jpg')
             os.system(f'cd {dir_path} && sacad "{artist}" "{album}" 600 sacad.jpg')
             if os.path.exists(f'{dir_path}\\sacad.jpg') == True:
                 return 'sacad.jpg'
